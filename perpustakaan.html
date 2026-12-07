@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPUS - Sistem Informasi Perpustakaan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5ef;
+    color: #27372e;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    background: #183d30;
+    color: white;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #d6b86a;
+}
+
+.sidebar p {
+    color: #b6c9bd;
+    font-size: 12px;
+    margin: 20px 10px 10px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #e5eee7;
+    border: none;
+    padding: 13px;
+    margin: 5px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #35634d;
+    color: white;
+}
+
+/* MAIN */
+.main {
+    margin-left: 245px;
+    padding: 25px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* HALAMAN */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    background: #dce9d8;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-bottom: 12px;
+    color: #183d30;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+/* KARTU */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000008;
+    border-left: 4px solid #729b70;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #718078;
+    margin-bottom: 15px;
+}
+
+.card h1 {
+    font-size: 30px;
+    color: #183d30;
+}
+
+/* KONTEN */
+.panel {
+    background: white;
+    border-radius: 10px;
+    padding: 23px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+button, input, select {
+    font-size: 14px;
+}
+
+.btn {
+    background: #285b43;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #183d30;
+}
+
+.btn-red {
+    background: #c34d45;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-small {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form input, .form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #edf3ec;
+    color: #294b38;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.badge {
+    background: #e0efdf;
+    color: #28613c;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.badge-red {
+    background: #ffe5e1;
+    color: #b13e36;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.book-card {
+    background: #fafaf6;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.book-image {
+    height: 130px;
+    background: #e4eadf;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 13px;
+}
+
+.book-card h4 {
+    margin-bottom: 9px;
+}
+
+.book-card p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+footer {
+    text-align: center;
+    color: #78847c;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 190px;
+    }
+    .main {
+        margin-left: 190px;
+        padding: 20px;
+    }
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .book-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .sidebar button {
+        display: inline-block;
+        width: auto;
+    }
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+    .cards, .book-grid, .form {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">📚 SIPUS<span>.</span></div>
+
+    <p>MENU UTAMA</p>
+
+    <button class="active" onclick="bukaHalaman('dashboard',this)">
+        🏠 Dashboard
+    </button>
+
+    <button onclick="bukaHalaman('buku',this)">
+        📚 Data Buku
+    </button>
+
+    <button onclick="bukaHalaman('anggota',this)">
+        👥 Data Anggota
+    </button>
+
+    <p>TRANSAKSI</p>
+
+    <button onclick="bukaHalaman('pinjam',this)">
+        📤 Peminjaman
+    </button>
+
+    <button onclick="bukaHalaman('kembali',this)">
+        📥 Pengembalian
+    </button>
+
+    <p>LAINNYA</p>
+
+    <button onclick="bukaHalaman('laporan',this)">
+        📊 Laporan
+    </button>
+
+    <button onclick="window.print()">
+        🖨️ Cetak Halaman
+    </button>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+    <h2 id="judulHalaman">Dashboard</h2>
+    <div class="profile">👤 Administrator</div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+    <div class="welcome">
+        <h1>Selamat Datang di SIPUS!</h1>
+        <p>
+        Sistem Informasi Perpustakaan Digital.
+        Kelola koleksi, anggota, peminjaman, dan
+        pengembalian buku melalui satu halaman.
+        </p>
+    </div>
+
+    <img class="hero-image"
+    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200"
+    alt="Interior perpustakaan">
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📚 Total Buku</h3>
+            <h1 id="statBuku">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>👥 Total Anggota</h3>
+            <h1 id="statAnggota">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>📤 Dipinjam</h3>
+            <h1 id="statPinjam">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>📥 Tersedia</h3>
+            <h1 id="statTersedia">0</h1>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>Informasi Perpustakaan</h3>
+        <p>
+        SIPUS merupakan aplikasi sederhana untuk membantu
+        pengelolaan kegiatan perpustakaan, mulai dari
+        pengolahan koleksi hingga pencatatan transaksi.
+        </p>
+    </div>
+
+</section>
+
+<!-- DATA BUKU -->
+<section class="page" id="buku">
+
+    <div class="panel">
+        <h3>Tambah Koleksi Buku</h3>
+
+        <div class="form">
+            <input id="judulBuku" placeholder="Judul buku">
+            <input id="penulisBuku" placeholder="Nama penulis">
+
+            <select id="kategoriBuku">
+                <option value="">Pilih kategori</option>
+                <option>Pendidikan</option>
+                <option>Teknologi</option>
+                <option>Agama</option>
+                <option>Novel</option>
+                <option>Perpustakaan</option>
+            </select>
+
+            <input id="tahunBuku" type="number" placeholder="Tahun terbit">
+        </div>
+
+        <button class="btn" onclick="tambahBuku()">
+            + Tambah Buku
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Katalog Koleksi Buku</h3>
+
+        <input class="search" id="cariBuku"
+        oninput="tampilkanBuku()"
+        placeholder="Cari judul atau penulis...">
+
+        <div class="book-grid" id="daftarBuku"></div>
+    </div>
+
+</section>
+
+<!-- DATA ANGGOTA -->
+<section class="page" id="anggota">
+
+    <div class="panel">
+        <h3>Registrasi Anggota Baru</h3>
+
+        <div class="form">
+            <input id="namaAnggota" placeholder="Nama lengkap">
+            <input id="nomorAnggota" placeholder="Nomor anggota">
+            <input id="emailAnggota" type="email" placeholder="Email">
+            <input id="teleponAnggota" placeholder="Nomor telepon">
+        </div>
+
+        <button class="btn" onclick="tambahAnggota()">
+            + Daftarkan Anggota
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Daftar Anggota Perpustakaan</h3>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>ID Anggota</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelAnggota"></tbody>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- PEMINJAMAN -->
+<section class="page" id="pinjam">
+
+    <div class="panel">
+        <h3>Formulir Peminjaman Buku</h3>
+
+        <div class="form">
+            <select id="pilihAnggota">
+                <option value="">Pilih anggota</option>
+            </select>
+
+            <select id="pilihBuku">
+                <option value="">Pilih buku</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="prosesPinjam()">
+            Proses Peminjaman
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Riwayat Peminjaman</h3>
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Anggota</th>
+                    <th>Judul Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="tabelPinjam"></tbody>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- PENGEMBALIAN -->
+<section class="page" id="kembali">
+
+    <div class="panel">
+        <h3>Pengembalian Buku</h3>
+        <p>Daftar transaksi yang belum dikembalikan.</p>
+        <br>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Anggota</th>
+                    <th>Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelKembali"></tbody>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- LAPORAN -->
+<section class="page" id="laporan">
+
+    <div class="panel">
+        <h3>Laporan Perpustakaan</h3>
+        <br>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Jumlah Koleksi</h3>
+                <h1 id="lapBuku">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Jumlah Anggota</h3>
+                <h1 id="lapAnggota">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Transaksi Aktif</h3>
+                <h1 id="lapAktif">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Transaksi</h3>
+                <h1 id="lapTotal">0</h1>
+            </div>
+        </div>
+
+        <button class="btn" onclick="window.print()">
+            🖨️ Cetak Laporan
+        </button>
+    </div>
+
+</section>
+
+<footer>
+    SIPUS - Sistem Informasi Perpustakaan
+    <br>
+    Website Pembelajaran Manajemen Perpustakaan © 2026
+</footer>
+
+</div>
+
+<script>
+
+// DATA AWAL
+let buku = JSON.parse(localStorage.getItem("sipus_buku")) || [
+    {id:1,judul:"Pengantar Ilmu Perpustakaan",penulis:"Sulistyo-Basuki",kategori:"Perpustakaan",tahun:2019},
+    {id:2,judul:"Manajemen Perpustakaan",penulis:"Sutarno NS",kategori:"Perpustakaan",tahun:2018},
+    {id:3,judul:"Teknologi Informasi",penulis:"Abdul Kadir",kategori:"Teknologi",tahun:2020},
+    {id:4,judul:"Dasar Pendidikan",penulis:"Hasbullah",kategori:"Pendidikan",tahun:2021},
+    {id:5,judul:"Laskar Pelangi",penulis:"Andrea Hirata",kategori:"Novel",tahun:2005}
+];
+
+let anggota = JSON.parse(localStorage.getItem("sipus_anggota")) || [];
+
+let transaksi = JSON.parse(localStorage.getItem("sipus_transaksi")) || [];
+
+// SIMPAN
+function simpan() {
+    localStorage.setItem("sipus_buku",JSON.stringify(buku));
+    localStorage.setItem("sipus_anggota",JSON.stringify(anggota));
+    localStorage.setItem("sipus_transaksi",JSON.stringify(transaksi));
+}
+
+// NAVIGASI
+function bukaHalaman(id, tombol) {
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    tombol.classList.add("active");
+
+    let nama = {
+        dashboard:"Dashboard",
+        buku:"Data Buku",
+        anggota:"Data Anggota",
+        pinjam:"Peminjaman",
+        kembali:"Pengembalian",
+        laporan:"Laporan"
+    };
+
+    document.getElementById("judulHalaman").innerText=nama[id];
+
+    refresh();
+}
+
+// TAMBAH BUKU
+function tambahBuku() {
+
+    let judul = document.getElementById("judulBuku").value.trim();
+    let penulis = document.getElementById("penulisBuku").value.trim();
+    let kategori = document.getElementById("kategoriBuku").value;
+    let tahun = document.getElementById("tahunBuku").value;
+
+    if(!judul || !penulis || !kategori || !tahun) {
+        alert("Lengkapi semua data buku!");
+        return;
+    }
+
+    buku.push({
+        id:Date.now(),
+        judul,
+        penulis,
+        kategori,
+        tahun
+    });
+
+    simpan();
+
+    document.getElementById("judulBuku").value="";
+    document.getElementById("penulisBuku").value="";
+    document.getElementById("kategoriBuku").value="";
+    document.getElementById("tahunBuku").value="";
+
+    alert("Buku berhasil ditambahkan!");
+    refresh();
+}
+
+// TAMPILKAN BUKU
+function tampilkanBuku() {
+
+    let cari=document.getElementById("cariBuku").value.toLowerCase();
+
+    let hasil=buku.filter(b=>
+        b.judul.toLowerCase().includes(cari) ||
+        b.penulis.toLowerCase().includes(cari)
+    );
+
+    let html="";
+
+    hasil.forEach(b=>{
+
+        let dipinjam=transaksi.some(t=>
+            t.idBuku===b.id && !t.kembali
+        );
+
+        html+=`
+        <div class="book-card">
+            <div class="book-image">📚</div>
+            <h4>${b.judul}</h4>
+            <p>Penulis: ${b.penulis}</p>
+            <p>Kategori: ${b.kategori}</p>
+            <p>Tahun: ${b.tahun}</p>
+            <span class="badge ${dipinjam?'badge-red':''}">
+                ${dipinjam?'Dipinjam':'Tersedia'}
+            </span>
+            <br><br>
+            <button class="btn btn-small"
+            onclick="hapusBuku(${b.id})">
+                Hapus Buku
+            </button>
+        </div>`;
+    });
+
+    document.getElementById("daftarBuku").innerHTML=
+        html || '<p class="empty">Buku tidak ditemukan.</p>';
+}
+
+// HAPUS BUKU
+function hapusBuku(id) {
+
+    if(transaksi.some(t=>t.idBuku===id && !t.kembali)) {
+        alert("Buku masih dipinjam dan belum bisa dihapus.");
+        return;
+    }
+
+    if(confirm("Hapus buku ini?")) {
+        buku=buku.filter(b=>b.id!==id);
+        simpan();
+        refresh();
+    }
+}
+
+// TAMBAH ANGGOTA
+function tambahAnggota() {
+
+    let nama=document.getElementById("namaAnggota").value.trim();
+    let nomor=document.getElementById("nomorAnggota").value.trim();
+    let email=document.getElementById("emailAnggota").value.trim();
+    let telepon=document.getElementById("teleponAnggota").value.trim();
+
+    if(!nama || !nomor || !email || !telepon) {
+        alert("Lengkapi data anggota!");
+        return;
+    }
+
+    if(anggota.some(a=>a.nomor===nomor)) {
+        alert("Nomor anggota sudah digunakan!");
+        return;
+    }
+
+    anggota.push({
+        id:Date.now(),
+        nama,nomor,email,telepon
+    });
+
+    simpan();
+
+    document.getElementById("namaAnggota").value="";
+    document.getElementById("nomorAnggota").value="";
+    document.getElementById("emailAnggota").value="";
+    document.getElementById("teleponAnggota").value="";
+
+    alert("Anggota berhasil didaftarkan!");
+    refresh();
+}
+
+// TAMPILKAN ANGGOTA
+function tampilkanAnggota() {
+
+    let html="";
+
+    anggota.forEach((a,i)=>{
+        html+=`
+        <tr>
+            <td>${i+1}</td>
+            <td>${a.nama}</td>
+            <td>${a.nomor}</td>
+            <td>${a.email}</td>
+            <td>${a.telepon}</td>
+            <td>
+                <button class="btn-red"
+                onclick="hapusAnggota(${a.id})">
+                Hapus
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("tabelAnggota").innerHTML=
+        html || '<tr><td colspan="6" class="empty">Belum ada anggota.</td></tr>';
+}
+
+// HAPUS ANGGOTA
+function hapusAnggota(id) {
+
+    if(transaksi.some(t=>t.idAnggota===id && !t.kembali)) {
+        alert("Anggota masih memiliki pinjaman aktif.");
+        return;
+    }
+
+    if(confirm("Hapus anggota ini?")) {
+        anggota=anggota.filter(a=>a.id!==id);
+        simpan();
+        refresh();
+    }
+}
+
+// PILIH ANGGOTA DAN BUKU
+function tampilkanPilihan() {
+
+    document.getElementById("pilihAnggota").innerHTML=
+        '<option value="">Pilih anggota</option>'+
+        anggota.map(a=>
+            `<option value="${a.id}">${a.nama}</option>`
+        ).join("");
+
+    document.getElementById("pilihBuku").innerHTML=
+        '<option value="">Pilih buku</option>'+
+        buku.filter(b=>
+            !transaksi.some(t=>t.idBuku===b.id && !t.kembali)
+        ).map(b=>
+            `<option value="${b.id}">${b.judul}</option>`
+        ).join("");
+}
+
+// PEMINJAMAN
+function prosesPinjam() {
+
+    let idAnggota=Number(document.getElementById("pilihAnggota").value);
+    let idBuku=Number(document.getElementById("pilihBuku").value);
+
+    if(!idAnggota || !idBuku) {
+        alert("Pilih anggota dan buku terlebih dahulu!");
+        return;
+    }
+
+    let a=anggota.find(x=>x.id===idAnggota);
+    let b=buku.find(x=>x.id===idBuku);
+
+    if(!a || !b) {
+        alert("Data tidak ditemukan!");
+        return;
+    }
+
+    if(transaksi.some(t=>t.idBuku===idBuku && !t.kembali)) {
+        alert("Buku sedang dipinjam!");
+        return;
+    }
+
+    transaksi.push({
+        id:Date.now(),
+        idAnggota,
+        idBuku,
+        nama:a.nama,
+        judul:b.judul,
+        tanggal:new Date().toLocaleDateString("id-ID"),
+        kembali:false
+    });
+
+    simpan();
+
+    alert("Peminjaman berhasil dicatat!");
+    refresh();
+}
+
+// RIWAYAT PEMINJAMAN
+function tampilkanPinjaman() {
+
+    let html="";
+
+    transaksi.forEach((t,i)=>{
+
+        html+=`
+        <tr>
+            <td>${i+1}</td>
+            <td>${t.nama}</td>
+            <td>${t.judul}</td>
+            <td>${t.tanggal}</td>
+            <td>
+                <span class="badge ${t.kembali?'':'badge-red'}">
+                ${t.kembali?'Dikembalikan':'Dipinjam'}
+                </span>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("tabelPinjam").innerHTML=
+        html || '<tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>';
+}
+
+// PENGEMBALIAN
+function tampilkanKembali() {
+
+    let aktif=transaksi.filter(t=>!t.kembali);
+
+    let html="";
+
+    aktif.forEach((t,i)=>{
+
+        html+=`
+        <tr>
+            <td>${i+1}</td>
+            <td>${t.nama}</td>
+            <td>${t.judul}</td>
+            <td>${t.tanggal}</td>
+            <td>
+                <button class="btn btn-small"
+                onclick="prosesKembali(${t.id})">
+                Kembalikan
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("tabelKembali").innerHTML=
+        html || '<tr><td colspan="5" class="empty">Tidak ada pengembalian yang menunggu.</td></tr>';
+}
+
+function prosesKembali(id) {
+
+    if(!confirm("Konfirmasi pengembalian buku?")) return;
+
+    let t=transaksi.find(x=>x.id===id);
+
+    if(!t || t.kembali) return;
+
+    t.kembali=true;
+    t.tanggalKembali=new Date().toLocaleDateString("id-ID");
+
+    simpan();
+
+    alert("Buku berhasil dikembalikan!");
+    refresh();
+}
+
+// STATISTIK DAN LAPORAN
+function updateStatistik() {
+
+    let aktif=transaksi.filter(t=>!t.kembali).length;
+
+    let tersedia=buku.length-
+        transaksi.filter(t=>!t.kembali).length;
+
+    document.getElementById("statBuku").innerText=buku.length;
+    document.getElementById("statAnggota").innerText=anggota.length;
+    document.getElementById("statPinjam").innerText=aktif;
+    document.getElementById("statTersedia").innerText=tersedia;
+
+    document.getElementById("lapBuku").innerText=buku.length;
+    document.getElementById("lapAnggota").innerText=anggota.length;
+    document.getElementById("lapAktif").innerText=aktif;
+    document.getElementById("lapTotal").innerText=transaksi.length;
+}
+
+// REFRESH SEMUA
+function refresh() {
+    tampilkanBuku();
+    tampilkanAnggota();
+    tampilkanPilihan();
+    tampilkanPinjaman();
+    tampilkanKembali();
+    updateStatistik();
+}
+
+refresh();
+
+</script>
+
+</body>
+</html>
