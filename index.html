@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPUS - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>📚 SIPUS</h2>
+    <p>Sistem Informasi Perpustakaan</p>
+
+    <button onclick="showPage('dashboard')">🏠 Dashboard</button>
+    <button onclick="showPage('buku')">📖 Data Buku</button>
+    <button onclick="showPage('anggota')">👥 Data Anggota</button>
+    <button onclick="showPage('pinjam')">📋 Peminjaman</button>
+    <button onclick="showPage('riwayat')">📚 Riwayat</button>
+</div>
+
+<main>
+    <header>
+        <h2>Perpustakaan Digital</h2>
+        <span>Admin Perpustakaan</span>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h2>Dashboard</h2>
+        <p>Selamat datang di Sistem Informasi Perpustakaan.</p>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Buku</h3>
+                <h1 id="totalBuku">0</h1>
+            </div>
+            <div class="card">
+                <h3>Total Anggota</h3>
+                <h1 id="totalAnggota">0</h1>
+            </div>
+            <div class="card">
+                <h3>Buku Dipinjam</h3>
+                <h1 id="totalPinjam">0</h1>
+            </div>
+        </div>
+
+        <h3>Informasi Perpustakaan</h3>
+        <p>Kelola koleksi, anggota, dan transaksi peminjaman
+        buku melalui sistem ini.</p>
+    </section>
+
+    <!-- DATA BUKU -->
+    <section id="buku" class="page hidden">
+        <h2>Katalog Buku</h2>
+
+        <input id="judul" placeholder="Judul buku">
+        <input id="penulis" placeholder="Nama penulis">
+        <input id="kategori" placeholder="Kategori buku">
+        <input id="stok" type="number" min="0" placeholder="Jumlah stok">
+
+        <button onclick="tambahBuku()">+ Tambah Buku</button>
+
+        <br><br>
+        <input id="cariBuku" placeholder="Cari judul atau penulis..."
+        oninput="renderBuku()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Judul</th>
+                    <th>Penulis</th>
+                    <th>Kategori</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelBuku"></tbody>
+        </table>
+    </section>
+
+    <!-- DATA ANGGOTA -->
+    <section id="anggota" class="page hidden">
+        <h2>Data Anggota</h2>
+
+        <input id="namaAnggota" placeholder="Nama anggota">
+        <input id="nomorAnggota" placeholder="Nomor anggota">
+
+        <button onclick="tambahAnggota()">+ Daftar Anggota</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Nomor Anggota</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelAnggota"></tbody>
+        </table>
+    </section>
+
+    <!-- PEMINJAMAN -->
+    <section id="pinjam" class="page hidden">
+        <h2>Transaksi Peminjaman</h2>
+
+        <select id="pilihAnggota">
+            <option value="">Pilih Anggota</option>
+        </select>
+
+        <select id="pilihBuku">
+            <option value="">Pilih Buku</option>
+        </select>
+
+        <button onclick="pinjamBuku()">Proses Peminjaman</button>
+
+        <h3>Daftar Buku yang Sedang Dipinjam</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Anggota</th>
+                    <th>Buku</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelPinjam"></tbody>
+        </table>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section id="riwayat" class="page hidden">
+        <h2>Riwayat Peminjaman</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Anggota</th>
+                    <th>Judul Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Tanggal Kembali</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="tabelRiwayat"></tbody>
+        </table>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
