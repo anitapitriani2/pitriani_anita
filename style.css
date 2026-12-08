@@ -1,0 +1,774 @@
+
+/* ==========================
+   PENGATURAN DASAR
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8faf9;
+    color: #35434a;
+    line-height: 1.7;
+}
+
+:root {
+    --pastel-blue: #dcecf5;
+    --pastel-green: #dcefe5;
+    --pastel-pink: #f6e6e8;
+    --pastel-cream: #f8f1e5;
+    --dark-blue: #527b94;
+    --dark-green: #548b70;
+    --white: #ffffff;
+    --text: #35434a;
+}
+
+/* ==========================
+   HEADER DAN NAVIGASI
+========================== */
+
+header {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.logo-area h3 {
+    font-size: 14px;
+    color: #267c55;
+    font-weight: 700;
+}
+
+.logo-area p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #52616a;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 9px 17px;
+    font-size: 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: var(--pastel-blue);
+    color: var(--dark-blue);
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--pastel-blue);
+    border: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ==========================
+   HALAMAN DAN NAVIGASI
+========================== */
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   BERANDA / HERO
+========================== */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 65px 7%;
+    background: linear-gradient(
+        120deg,
+        #e5f0f6,
+        #e7f3ec,
+        #f8f0e7
+    );
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tagline {
+    background: #ffffff;
+    color: var(--dark-green);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    margin: 25px 0 15px;
+    color: #344b56;
+}
+
+.hero h1 span {
+    color: #4e9873;
+}
+
+.hero-content p {
+    max-width: 550px;
+    font-size: 14px;
+    margin-bottom: 30px;
+    color: #65737a;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #6b9d85;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #497e63;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(70,120,90,0.2);
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.13);
+}
+
+/* ==========================
+   CONTAINER DAN JUDUL
+========================== */
+
+.container {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: #6b9d85;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: #40545e;
+    margin: 5px 0;
+}
+
+.section-heading p {
+    color: #829096;
+    font-size: 13px;
+}
+
+.pastel-section {
+    background: #eef5f0;
+}
+
+/* ==========================
+   KARTU LAYANAN
+========================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.info-card,
+.contact-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 17px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(70,90,80,0.07);
+    transition: 0.3s;
+}
+
+.info-card:hover,
+.contact-card:hover,
+.unit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(70,90,80,0.13);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.info-card h3,
+.contact-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #527b70;
+}
+
+.info-card p,
+.contact-card p {
+    font-size: 12px;
+    color: #7d898b;
+}
+
+/* ==========================
+   UNIT KERJA
+========================== */
+
+.unit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.unit-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    border-left: 5px solid #8ab9a0;
+    transition: 0.3s;
+}
+
+.unit-card h3 {
+    font-size: 15px;
+    color: #548b70;
+    margin-bottom: 10px;
+}
+
+.unit-card p {
+    font-size: 12px;
+    color: #78868a;
+}
+
+/* ==========================
+   JAM OPERASIONAL
+========================== */
+
+.schedule-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background: #e5f0f6;
+    border-radius: 20px;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.schedule-icon {
+    font-size: 55px;
+}
+
+.schedule-card h3 {
+    color: #527b94;
+}
+
+.schedule-card h2 {
+    color: #548b70;
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.schedule-card p,
+.schedule-card small {
+    font-size: 13px;
+    color: #64777e;
+}
+
+/* ==========================
+   KONTAK
+========================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card a {
+    color: #548b70;
+    text-decoration: none;
+}
+
+/* ==========================
+   LOKASI
+========================== */
+
+.map-container {
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* ==========================
+   BANNER HALAMAN
+========================== */
+
+.page-banner {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(
+        120deg,
+        #dcecf5,
+        #e4f0e8,
+        #f8eee6
+    );
+}
+
+.page-banner h1 {
+    color: #405e68;
+    font-size: 32px;
+}
+
+.page-banner p {
+    color: #718188;
+    font-size: 14px;
+}
+
+/* ==========================
+   PROFIL
+========================== */
+
+.profile-content {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+.profile-content img {
+    width: 45%;
+    border-radius: 18px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.1);
+}
+
+.profile-content div {
+    flex: 1;
+}
+
+.profile-content h2 {
+    color: #548b70;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.profile-content h3 {
+    margin-top: 20px;
+    color: #527b94;
+}
+
+.profile-content p {
+    font-size: 13px;
+    color: #6f7d81;
+}
+
+/* ==========================
+   KOLEKSI
+========================== */
+
+.search-box {
+    max-width: 650px;
+    display: flex;
+    gap: 10px;
+    margin: 0 auto 35px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 13px 18px;
+    border: 1px solid #dce7e2;
+    border-radius: 30px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-box input:focus {
+    border-color: #6b9d85;
+    box-shadow: 0 0 0 3px #dcefe5;
+}
+
+.search-box button {
+    padding: 12px 25px;
+    border: none;
+    background: #6b9d85;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.collection-card {
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.collection-card:hover {
+    transform: translateY(-6px);
+}
+
+.book-cover {
+    height: 190px;
+    margin: 0 auto 18px;
+    width: 135px;
+    border-radius: 5px 12px 12px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 4px 6px 10px rgba(0,0,0,0.15);
+}
+
+.cover-one {
+    background: #7598b7;
+}
+
+.cover-two {
+    background: #7ba88d;
+}
+
+.cover-three {
+    background: #b88b9d;
+}
+
+.cover-four {
+    background: #b69c70;
+}
+
+.collection-card h3 {
+    font-size: 14px;
+    color: #527b70;
+}
+
+.collection-card p {
+    font-size: 12px;
+    color: #899397;
+}
+
+.catalog-note {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #78868a;
+}
+
+.catalog-note a {
+    color: #548b70;
+}
+
+.no-results {
+    text-align: center;
+    color: #b46b75;
+}
+
+/* ==========================
+   EMAIL
+========================== */
+
+.email-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.email-info {
+    background: #e6f1eb;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.email-info h2 {
+    color: #548b70;
+    margin-bottom: 15px;
+}
+
+.email-info p {
+    font-size: 13px;
+    color: #718188;
+}
+
+.email-detail {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #527b70;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    margin: 10px 0 5px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+form input,
+form textarea {
+    padding: 12px;
+    border: 1px solid #dce7e2;
+    border-radius: 9px;
+    font-family: inherit;
+    outline: none;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #6b9d85;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+.form-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #548b70;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+    background: #e3eee8;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.footer-logo img {
+    width: 40px;
+}
+
+.footer-logo h3 {
+    font-size: 16px;
+    color: #548b70;
+}
+
+footer p {
+    font-size: 12px;
+    color: #718188;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #527b70;
+    font-size: 13px;
+    margin: 0 12px;
+}
+
+.copyright {
+    border-top: 1px solid #d1e0d7;
+    padding-top: 15px;
+}
+
+/* ==========================
+   RESPONSIVE / HP
+========================== */
+
+@media (max-width: 900px) {
+
+    .card-grid,
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .unit-grid,
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .logo-area h3 {
+        font-size: 11px;
+    }
+
+    .logo-area p {
+        font-size: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 15px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-image img {
+        height: 230px;
+    }
+
+    .container {
+        padding: 45px 6%;
+    }
+
+    .card-grid,
+    .unit-grid,
+    .contact-grid,
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-content {
+        flex-direction: column;
+    }
+
+    .profile-content img {
+        width: 100%;
+    }
+
+    .email-wrapper {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .schedule-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .page-banner h1 {
+        font-size: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+}
